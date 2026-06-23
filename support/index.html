@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Quota Watch 지원</title>
+  <style type="text/css">
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #5d687a;
+      --line: #dfe5ef;
+      --accent: #008f6b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101522;
+        --card: #151b29;
+        --text: #e8edf5;
+        --muted: #a5afc0;
+        --line: #263043;
+        --accent: #00e0a4;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 56px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: clamp(30px, 7vw, 46px); letter-spacing: 0; }
+    h2 { font-size: 21px; }
+    h3 { font-size: 17px; margin-top: 16px; }
+    p, ol, ul { margin: 0 0 12px; }
+    li { margin: 6px 0; }
+    a { color: var(--accent); font-weight: 700; }
+    .muted { color: var(--muted); }
+    .badge {
+      display: inline-block;
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent), transparent 55%);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <div class="badge">Support</div>
+      <h1>AI Quota Watch 지원</h1>
+      <p>AI Quota Watch는 AI 코딩 provider의 quota, 사용량, 리셋 시간을 확인하고 위젯과 로컬 알림으로 추적할 수 있게 돕는 iOS 앱입니다.</p>
+      <p class="muted">현재 버전은 Codex를 첫 provider로 지원합니다. Claude Code, Gemini CLI, Cursor는 향후 지원 후보입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h2>시작하기</h2>
+      <ol>
+        <li>AI Quota Watch를 엽니다.</li>
+        <li>Codex provider를 선택합니다.</li>
+        <li>로그인을 탭합니다.</li>
+        <li>브라우저에서 승인 절차를 완료합니다.</li>
+        <li>앱으로 돌아와 quota와 리셋 시간을 확인합니다.</li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <h2>위젯</h2>
+      <p>앱에서 usage를 한 번 갱신한 뒤 위젯은 최근 로컬 snapshot을 표시합니다.</p>
+      <ul>
+        <li>표시할 provider를 선택할 수 있습니다.</li>
+        <li>표시할 quota 창을 선택할 수 있습니다.</li>
+        <li>숫자를 남은 양으로 볼지, 사용량으로 볼지 선택할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>알림</h2>
+      <p>앱은 사용자의 기기에서 로컬 알림을 예약합니다. 알림 설정에서 provider별 규칙을 조정할 수 있습니다.</p>
+      <ul>
+        <li>남은 quota가 설정값 이하일 때</li>
+        <li>리셋 시간이 가까워졌을 때</li>
+        <li>리셋이 완료됐을 때</li>
+        <li>quota가 회복됐을 때</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>문제 해결</h2>
+      <h3>승인 후에도 대기 중으로 보이는 경우</h3>
+      <p>앱으로 돌아온 뒤 잠시 기다려 주세요. 인증 서버의 polling 결과가 앱에 반영되기까지 시간이 걸릴 수 있습니다.</p>
+
+      <h3>네트워크 오류가 보이는 경우</h3>
+      <p>아래로 당겨 새로고침하세요. 네트워크가 일시적으로 끊긴 경우 기존 snapshot은 유지되고 다음 갱신 때 다시 시도됩니다.</p>
+
+      <h3>사용량 조회가 계속 실패하는 경우</h3>
+      <p>로그아웃 후 다시 로그인하세요. provider 인증 토큰이 만료되었거나 계정 승인이 취소되었을 수 있습니다.</p>
+
+      <h3>위젯이 업데이트되지 않는 경우</h3>
+      <p>앱을 열고 usage를 한 번 새로고침하세요. 위젯은 앱이 저장한 최신 로컬 snapshot을 읽습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h2>문의</h2>
+      <p>버그 제보, 지원 요청, 개인정보 문의는 프로젝트 이슈 페이지를 사용해 주세요.</p>
+      <p><a href="https://github.com/rightway-p/ai-quota-watch-legal/issues">GitHub Issues 열기</a></p>
+      <p class="muted">App Store 출시 후에는 App Store의 개발자 지원 링크도 이 페이지로 연결됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <h2>관련 링크</h2>
+      <ul>
+        <li><a href="../privacy/">개인정보 보호정책</a></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
